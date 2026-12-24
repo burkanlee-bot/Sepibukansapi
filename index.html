@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sepibukansapi official</title>
+  <title>SEPIBUKANSAPI OFFICIAL</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -12,151 +12,99 @@
       --card: #ffffff;
       --yellow: #facc15;
       --mint: #86efac;
-      --orange: #fb923c;
-      --lime: #bef264;
-      --lav: #d8b4fe;
+      --pink: #fbcfe8;
+      --lav: #ddd6fe;
+      --blue: #dbeafe;
       --peach: #fed7aa;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: rgba(0,0,0,.15); }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(21,21,21,.13) 1.4px, transparent 1.4px);
+      background-image: radial-gradient(rgba(21,21,21,.12) 1.4px, transparent 1.4px);
       background-size: 18px 18px;
-      padding: 12px 14px 108px;
+      padding: 14px 14px 96px;
       color: var(--ink);
     }
-
-    .app-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #fff; border: 3px solid var(--ink); border-radius: 22px;
-      box-shadow: 0 4px 0 var(--ink); padding: 10px 14px; margin-bottom: 12px;
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; gap: 8px;
     }
-    .hdr-btn {
-      width: 38px; height: 38px; border-radius: 999px; border: 2.5px solid var(--ink);
-      background: #f8fafc; font-weight: 900; font-size: 16px; cursor: pointer;
+    .back-btn {
+      border: 2.5px solid var(--ink); background: #fff; border-radius: 999px;
+      padding: 6px 12px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--ink);
     }
-    .hdr-title { text-align: center; flex: 1; }
-    .hdr-title b { display: block; font-size: 16px; line-height: 1.15; }
-    .hdr-title small { font-size: 12px; opacity: .75; }
+    .title-box { text-align: center; flex: 1; }
+    .title-box b { display: block; font-size: 16px; }
+    .title-box small { font-size: 12px; opacity: .75; }
 
     .card {
-      border: 3px solid var(--ink); border-radius: 22px;
+      border: 3px solid var(--ink); border-radius: 20px;
       box-shadow: 0 4px 0 var(--ink); background: var(--card);
       padding: 14px; margin-bottom: 12px;
     }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 2px solid var(--ink); border-radius: 999px;
-      padding: 4px 11px; font-size: 12px; font-weight: 800;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn {
       border: 2.5px solid var(--ink); border-radius: 16px; padding: 12px;
       font-weight: 800; font-size: 14px; cursor: pointer; text-align: center;
       box-shadow: 0 3px 0 var(--ink);
     }
-    .btn-white { background: #fff; color: var(--ink); }
-    .btn-dark { background: var(--ink); color: #fff; }
     .btn-yellow { background: var(--yellow); color: var(--ink); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-pink { background: #f43f5e; color: #fff; }
+    .btn-dark { background: var(--ink); color: #fff; }
 
-    .marquee-box { display: flex; align-items: center; gap: 10px; background: var(--yellow); padding: 10px 12px; }
-    .marquee { overflow: hidden; white-space: nowrap; flex: 1; font-weight: 800; font-size: 13px; }
-    .marquee span { display: inline-block; padding-left: 100%; animation: jalan 14s linear infinite; }
-    @keyframes jalan { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-
-    .hero { background: #2563eb; color: #fff; padding: 16px; }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; }
-    .hero-big { font-size: 28px; font-weight: 900; margin: 12px 0 8px; }
-    .loc-pill {
+    .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; color: var(--ink); border: 2.5px solid var(--ink);
-      border-radius: 12px; padding: 6px 12px; font-weight: 800; font-size: 13px;
+      background: #fff; border: 2px solid var(--ink); border-radius: 999px;
+      padding: 3px 9px; font-size: 12px; font-weight: 800;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      border: 2px solid var(--ink); border-radius: 999px; padding: 5px 11px;
+      font-size: 12px; font-weight: 700; background: #fff;
     }
 
-    .traktir {
-      width: 100%; display: flex; justify-content: space-between; align-items: center;
-      background: #1c1927; color: #fff; cursor: pointer; text-align: left;
+    .rate-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; text-align: left; cursor: pointer;
     }
-    .traktir small { color: #f9a8d4; display: block; margin-top: 2px; }
+    .rate-price { font-weight: 900; color: #be123c; font-size: 15px; white-space: nowrap; }
 
-    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .menu-item {
-      border: 3px solid var(--ink); border-radius: 20px; padding: 12px;
-      box-shadow: 0 4px 0 var(--ink); display: flex; align-items: center; gap: 10px;
-      text-align: left; cursor: pointer;
-    }
-    .menu-icon {
-      width: 40px; height: 40px; border-radius: 12px; background: #fff;
-      border: 2.5px solid var(--ink); display: grid; place-items: center; font-weight: 900; flex-shrink: 0;
-    }
-    .menu-item b { display: block; font-size: 15px; }
-    .menu-item small { display: block; font-size: 11px; opacity: .85; margin-top: 2px; }
-
-    .unpaid-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--yellow); padding: 12px 14px;
-    }
-
-    .seg-btn {
-      border: 3px solid var(--ink); border-radius: 18px; padding: 13px;
-      font-weight: 900; font-size: 16px; cursor: pointer; box-shadow: 0 4px 0 var(--ink);
-      background: #fff;
-    }
-    .seg-btn.active { background: var(--yellow); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 12px; background: #fff; }
-
-    .dur-card {
+    .stat-card {
       border: 3px solid var(--ink); border-radius: 18px; padding: 12px;
-      background: #fff; box-shadow: 0 4px 0 var(--ink); text-align: left; cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
     }
-    .dur-card.active { background: var(--yellow); }
-    .dur-price { color: #be123c; font-weight: 900; font-size: 16px; margin: 4px 0; }
+    .stat-val { font-size: 24px; font-weight: 900; margin-top: 8px; }
 
-    .dp-card {
-      width: 100%; text-align: left;
-      border: 3px solid var(--ink); border-radius: 20px; padding: 12px;
-      background: #fff; box-shadow: 0 4px 0 var(--ink); cursor: pointer;
+    .sec-title { display: flex; align-items: center; gap: 8px; margin: 14px 2px 10px; font-weight: 900; }
+    .rule-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      cursor: pointer; background: #fff;
     }
-    .dp-card.active { background: #fef9c3; }
-    .dp-top { display: flex; justify-content: space-between; align-items: center; }
-    .check-dot {
-      width: 28px; height: 28px; border-radius: 999px; border: 2.5px solid var(--ink);
-      display: grid; place-items: center; font-weight: 900; background: #fff;
+    .icon-sq {
+      width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--ink);
+      display: grid; place-items: center; font-weight: 900; flex-shrink: 0;
     }
-    .dp-card.active .check-dot { background: #22c55e; color: #fff; }
-
-    .summary-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; padding: 12px 14px; }
-
-    .prep-card { text-align: center; padding: 20px 16px; }
-    .printer-box {
-      border: 3px solid var(--ink); border-radius: 22px;
-      background: linear-gradient(180deg, #eff6ff, #fce7f3); padding: 22px 16px; margin-bottom: 16px;
-    }
-    .bubble { display: inline-block; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 6px 12px; font-weight: 800; font-size: 12px; margin: 4px; }
-    .printer-body { width: 150px; margin: 12px auto 0; background: #f472b6; border: 3px solid var(--ink); border-radius: 18px; padding: 14px; box-shadow: 0 4px 0 var(--ink); }
-    .printer-screen { background: #fef08a; border: 2px solid var(--ink); border-radius: 10px; padding: 6px; font-weight: 900; }
-    .paper { background: #fff; border: 2px solid var(--ink); border-radius: 8px; margin-top: 10px; padding: 6px; font-size: 11px; font-weight: 800; }
-    .qris-pill { display: inline-block; border: 2.5px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 13px; background: #fff; margin: 10px 0 14px; }
-    .prog-track { height: 16px; border: 3px solid var(--ink); border-radius: 999px; background: #fef9c3; overflow: hidden; }
-    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ade80, #facc15, #fb7185); transition: width 1.6s ease; }
-
-    .toast {
-      position: fixed; left: 14px; right: 14px; bottom: 86px; z-index: 90;
-      background: #151515; color: #fff; border: 2.5px solid var(--yellow);
-      border-radius: 16px; padding: 12px 14px; font-weight: 700; font-size: 13px;
-      display: none;
-    }
-    .toast.show { display: block; }
 
     .page { display: none; }
     .page.active { display: block; }
 
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
+      align-items: flex-end; z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%; background: #fff; border-top: 3px solid var(--ink);
+      border-radius: 24px 24px 0 0; padding: 18px 16px 28px;
+    }
+    .field { width: 100%; padding: 11px; border: 2.5px solid var(--ink); border-radius: 12px; margin-top: 8px; }
+
     .bottom-nav {
-      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 50;
-      background: #fff; border: 3px solid var(--ink); border-radius: 26px;
+      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40;
+      background: #fff; border: 3px solid var(--ink); border-radius: 24px;
       box-shadow: 0 4px 0 var(--ink); padding: 6px;
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
@@ -168,312 +116,244 @@
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <button type="button" class="hdr-btn" id="btn-back">‹</button>
-    <div class="hdr-title">
-      <b>sepibukansapi official</b>
+  <div class="topbar">
+    <button class="back-btn" onclick="goPage('home')">‹</button>
+    <div class="title-box">
+      <b id="app-title">miniapp</b>
       <small>mini app</small>
     </div>
-    <button type="button" class="hdr-btn" id="btn-home-hdr">•••</button>
-  </header>
+    <button class="back-btn" onclick="openBooking('Umum')">Book</button>
+  </div>
 
+  <!-- BERANDA -->
   <section id="page-home" class="page active">
-    <div class="card marquee-box">
-      <span class="pill">📢</span>
-      <div class="marquee"><span>Info: slot Jakarta tersedia, cek Rate lalu klik Book Sekarang ya!</span></div>
+    <div class="card" style="background:var(--yellow); font-weight:800;">
+      Info: klik Rate, Rules, atau TB/BB/Bra untuk buka halaman penuh.
     </div>
-
-    <div class="card hero">
-      <div class="hero-top">
-        <span class="pill" style="color:var(--ink);">● Tersedia</span>
-        <span class="pill" style="background:#fde047; color:var(--ink);">🎄 Holiday</span>
-      </div>
-      <div class="hero-big">Avail Tod</div>
-      <div class="loc-pill">📍 Jakarta</div>
-      <div class="grid-2" style="margin-top:14px;">
-        <button type="button" class="btn btn-white" id="btn-cara-order">Cara Order →</button>
-        <button type="button" class="btn btn-dark" id="btn-book-hero">Book Sekarang</button>
+    <div class="card" style="background:#2563eb; color:#fff;">
+      <span class="pill" style="color:var(--ink);">● Tersedia</span>
+      <p style="margin:10px 0 12px; font-weight:700;"> • JAKARTA</p>
+      <div class="grid-2">
+        <button class="btn btn-white" onclick="goPage('rate')">Lihat Rate →</button>
+        <button class="btn btn-dark" onclick="openBooking('Paket Utama')">Book Sekarang</button>
       </div>
     </div>
-
-    <button type="button" class="card traktir" id="btn-traktir">
-      <div>
-        <b>🎁 Mau Traktir? Klik di sini</b>
-        <small>Traktir seikhlasnya via QRIS ✨</small>
-      </div>
-      <span class="pill" style="background:#fb7185; color:#fff;">›</span>
-    </button>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 2px 10px;">
-      <h2 style="margin:0; font-size:18px;">Menu Utama</h2>
-      <span class="pill">6 Menu</span>
-    </div>
-
-    <div class="menu-grid">
-      <button type="button" class="menu-item" style="background:var(--yellow);" data-go="rate">
-        <div class="menu-icon">★</div>
-        <div><b>Rate</b><small>Harga CC / LC & ML...</small></div>
-      </button>
-      <button type="button" class="menu-item" style="background:var(--mint);" data-toast="Galeri foto: upload gambar ke GitHub lalu pakai tag <img>.">
-        <div class="menu-icon">▣</div>
-        <div><b>Foto</b><small>Galeri foto terkunci...</small></div>
-      </button>
-      <button type="button" class="menu-item" style="background:var(--orange);" data-toast="Rules: DP no nego, sopan, & jaga privasi.">
-        <div class="menu-icon">≡</div>
-        <div><b>Rules</b><small>Aturan mainnya...</small></div>
-      </button>
-      <button type="button" class="menu-item" style="background:var(--lime);" data-toast="FAQ: konfirmasi jadwal dulu sebelum DP.">
-        <div class="menu-icon">?</div>
-        <div><b>FAQ</b><small>Pertanyaan yang...</small></div>
-      </button>
-      <button type="button" class="menu-item" style="background:var(--lav);" data-toast="TB / BB / Bra: sesuaikan profil kamu.">
-        <div class="menu-icon">👕</div>
-        <div><b>Tb/Bb/Bra</b><small>Body profile...</small></div>
-      </button>
-      <button type="button" class="menu-item" style="background:var(--peach);" data-go="rate">
-        <div class="menu-icon">⊘</div>
-        <div><b>Include/Exclude</b><small>Apa saja yang...</small></div>
-      </button>
-    </div>
-
-    <div class="card unpaid-banner" style="margin-top:12px;" id="unpaid-box">
-      <div>
-        <small style="font-weight:800;">💳 Booking Belum Lunas</small>
-        <div style="font-weight:900; font-size:16px;" id="unpaid-amount">Rp175.000</div>
-      </div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button type="button" class="btn btn-dark" style="padding:8px 14px;" id="btn-lanjut-bayar">Lanjutkan ›</button>
-        <button type="button" class="hdr-btn" style="width:30px; height:30px;" id="btn-close-unpaid">×</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="page-rate" class="page">
-    <div class="grid-2" style="margin-bottom:12px;">
-      <button type="button" class="seg-btn active" id="tab-ml">ML</button>
-      <button type="button" class="seg-btn" id="tab-cclc">CC / LC</button>
-    </div>
-
-    <div class="card">
-      <b id="inc-title">Termasuk di layanan ML</b>
-      <div class="chips" id="inc-chips"></div>
-    </div>
-
-    <h3 style="margin:12px 2px 8px;">Durasi</h3>
-    <div class="grid-2" id="dur-grid"></div>
-
-    <h3 style="margin:14px 2px 8px;">Pilih Tipe DP</h3>
     <div class="grid-2">
-      <button type="button" class="dp-card active" id="dp-include">
-        <div class="dp-top"><b>Include</b><span class="check-dot">✓</span></div>
-        <span class="pill" style="margin-top:6px;">Termasuk Hotel</span>
-        <div class="dur-price" style="margin-top:8px;">DP Rp175.000</div>
-        <span class="pill">Lihat detail ›</span>
-      </button>
-      <button type="button" class="dp-card" id="dp-exclude">
-        <div class="dp-top"><b>Exclude</b><span class="check-dot"></span></div>
-        <span class="pill" style="margin-top:6px;">Panggilan</span>
-        <div class="dur-price" style="margin-top:8px;">DP Rp150.000</div>
-        <span class="pill">Lihat detail ›</span>
-      </button>
-    </div>
-
-    <div class="card summary-bar" style="margin-top:14px;">
-      <div>
-        <small style="font-weight:800; opacity:.75;" id="summary-meta">ML • 1 × 1 JAM • INCLUDE</small>
-        <div style="font-weight:900; font-size:17px; color:#be123c;" id="summary-dp">DP Rp175.000</div>
-      </div>
-      <button type="button" class="btn btn-yellow" id="btn-bayar-dp">Bayar DP →</button>
+      <button class="btn btn-yellow" onclick="goPage('rate')">★ Rate</button>
+      <button class="btn" style="background:var(--mint);" onclick="goPage('profile')">▣ TB/BB/Bra</button>
+      <button class="btn" style="background:var(--peach);" onclick="goPage('rules')">≡ Rules</button>
+      <button class="btn" style="background:var(--lav);" onclick="openBooking('Konsultasi')">✉ Chat / Book</button>
     </div>
   </section>
 
-  <section id="page-pay" class="page">
-    <div class="card prep-card">
-      <div class="printer-box">
-        <div>
-          <span class="bubble">P Tanya lucu kan? 🎀</span>
-          <span class="bubble" style="background:#fef08a;">☝️ Colek Mochi!</span>
-        </div>
-        <div class="printer-body">
-          <div class="printer-screen">♥◡♥</div>
-          <div class="paper">QRIS READY</div>
-        </div>
-      </div>
-      <h2 style="margin:0 0 6px; font-size:21px;">Tunggu sebentar, pembayaranmu sedang disiapkan...</h2>
-      <div class="qris-pill">🎀 Tiket QRIS dikasih pita biar manis...</div>
-      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
-      <div id="pay-ready-box" style="display:none; margin-top:16px; text-align:left;" class="card">
-        <b>Tagihan Siap Dibayar</b>
-        <p style="margin:6px 0;" id="pay-desc"></p>
-        <div class="grid-2">
-          <button type="button" class="btn btn-yellow" id="btn-show-qris">Tampilkan QRIS</button>
-          <button type="button" class="btn btn-white" id="btn-change-pkg">Ubah Paket</button>
-        </div>
+  <!-- RATE -->
+  <section id="page-rate" class="page">
+    <div class="grid-2" id="rate-tabs" style="margin-bottom:12px;"></div>
+    <div class="card" id="rate-includes"></div>
+    <div id="rate-list"></div>
+    <div class="card" style="background:#fef9c3;">
+      <b>Sudah ketemu layanan yang pas?</b>
+      <p style="margin:6px 0 12px; font-size:13px;">Klik paket di atas atau lanjut booking.</p>
+      <div class="grid-2">
+        <button class="btn btn-yellow" onclick="openBooking(selectedRateLabel)">Book Sekarang</button>
+        <button class="btn btn-white" onclick="goPage('rules')">Cek Rules</button>
       </div>
     </div>
   </section>
 
-  <div class="toast" id="toast"></div>
+  <!-- TB/BB/BRA -->
+  <section id="page-profile" class="page">
+    <div class="card" style="background:linear-gradient(135deg,#fef9c3,#fce7f3);">
+      <span class="pill">● Real Profile</span>
+      <h2 style="margin:10px 0 4px;">Body Profile</h2>
+      <small>Ukuran asli & proporsional</small>
+    </div>
+    <div id="profile-grid"></div>
+    <div class="grid-2" style="margin-top:12px;">
+      <button class="btn btn-white" onclick="goPage('rate')">Lihat Rate</button>
+      <button class="btn btn-pink" onclick="openBooking('Sesuai Profile')">Book Sekarang →</button>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="page-rules" class="page">
+    <div class="sec-title">● Ketentuan Utama <span class="pill" id="rules-main-count">0</span></div>
+    <div id="rules-main-list"></div>
+    <div class="sec-title">● Tidak Diperbolehkan <span class="pill" id="rules-ban-count">0</span></div>
+    <div class="grid-2" id="rules-ban-list"></div>
+  </section>
+
+  <!-- MODAL BOOKING / DETAIL -->
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b id="modal-title">Detail</b>
+        <button class="back-btn" onclick="closeModal()">Tutup</button>
+      </div>
+      <div id="modal-body" style="margin-top:10px;"></div>
+    </div>
+  </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-p="home">⌂<br>Beranda</button>
-    <button type="button" class="nav-btn" data-p="pay">▤<br>Book</button>
-    <button type="button" class="nav-btn" id="nav-traktir">🎁<br>Traktir</button>
-    <button type="button" class="nav-btn" data-toast="Buka menu Foto untuk galeri.">▣<br>Foto</button>
-    <button type="button" class="nav-btn" data-p="rate">☰<br>Cara Order</button>
+    <button class="nav-btn active" onclick="goPage('home', this)">⌂<br>Beranda</button>
+    <button class="nav-btn" onclick="openBooking(selectedRateLabel)">▤<br>Book</button>
+    <button class="nav-btn" onclick="goPage('rate', this)">★<br>Rate</button>
+    <button class="nav-btn" onclick="goPage('profile', this)">▣<br>Profil</button>
+    <button class="nav-btn" onclick="goPage('rules', this)">≡<br>Rules</button>
   </nav>
 
   <script>
-    (function () {
-      try { window.Telegram?.WebApp?.expand?.(); } catch (_) {}
-
-      const STATE = {
-        category: 'ML',
-        dp: 'include',
-        durIndex: 0,
-        history: ['home'],
-        data: {
-          'ML': {
-            chips: ['Kiss', 'Nenen', 'HandJob', 'BlowJob', 'Jilmek / Colmek'],
-            durations: [
-              { label: '1 × 1 jam', sub: '1 jam', price: 'Rp600.000' },
-              { label: '2 × 2 jam', sub: '2 jam', price: 'Rp1.000.000' },
-              { label: '4 jam bebas exe', sub: '4 jam', price: 'Rp1.600.000' },
-              { label: '6 jam bebas exe', sub: '6 jam', price: 'Rp2.000.000' }
-            ]
-          },
-          'CC/LC': {
-            chips: ['Ngobrol Santai', 'Temani Dinner', 'Foto Bareng'],
-            durations: [
-              { label: '1 jam', sub: '1 jam', price: 'Rp350.000' },
-              { label: '2 jam', sub: '2 jam', price: 'Rp650.000' },
-              { label: '3 jam', sub: '3 jam', price: 'Rp900.000' },
-              { label: '5 jam', sub: '5 jam', price: 'Rp1.400.000' }
-            ]
-          }
+    // === BAGIAN YANG PALING SERING KAMU EDIT ===
+    const CONFIG = {
+      title: 'iniurbae',
+      rate: {
+        'Paket A': {
+          badge: '4 opsi',
+          includes: ['Konsultasi', 'Jadwal Fleksibel', 'Konfirmasi Cepat', 'Privasi'],
+          items: [
+            { nama: '1 × 1 jam', sub: 'Durasi 1 jam', harga: 'Rp600.000' },
+            { nama: '2 × 2 jam', sub: 'Durasi 2 jam', harga: 'Rp1.000.000' },
+            { nama: '4 jam bebas', sub: 'Durasi 4 jam', harga: 'Rp1.600.000' }
+          ]
+        },
+        'Paket B': {
+          badge: '2 opsi',
+          includes: ['Prioritas Slot', 'Custom Request'],
+          items: [
+            { nama: 'Half Day', sub: 'Durasi 6 jam', harga: 'Rp2.000.000' },
+            { nama: 'Full Day', sub: 'Durasi 12 jam', harga: 'Rp3.500.000' }
+          ]
         }
-      };
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      },
+      profile: {
+        tb: '155 cm',
+        bb: '55 kg',
+        bra: '36B',
+        kulit: 'Sawo matang',
+        umur: '27 tahun'
+      },
+      rules: {
+        utama: [
+          { judul: 'DP no nego.', detail: 'Nominal DP sudah tetap sesuai kesepakatan.' },
+          { judul: 'Pelunasan tepat waktu.', detail: 'Sisa pembayaran diselesaikan sesuai jadwal.' },
+          { judul: 'Cek Include / Exclude.', detail: 'Pastikan detail layanan sudah dibaca.' }
+        ],
+        larangan: [
+          { judul: 'No spam / kasar', detail: 'Gunakan bahasa sopan saat komunikasi.' },
+          { judul: 'No buru-buru', detail: 'Ikuti alur konfirmasi yang berlaku.' },
+          { judul: 'No rekam diam-diam', detail: 'Privasi kedua pihak wajib dijaga.' }
+        ]
       }
+    };
 
-      function goPage(name, push) {
-        if (push === undefined) push = true;
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        const target = document.getElementById('page-' + name);
-        if (target) target.classList.add('active');
-        if (push && STATE.history[STATE.history.length - 1] !== name) STATE.history.push(name);
-        document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.p === name);
-        });
-        if (name === 'rate') renderRate();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('app-title').textContent = CONFIG.title;
+    let activeRateTab = Object.keys(CONFIG.rate)[0];
+    let selectedRateLabel = CONFIG.rate[activeRateTab].items[0]?.nama || 'Umum';
+
+    function goPage(name, navEl) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      if (navEl) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        navEl.classList.add('active');
       }
+      if (name === 'rate') renderRate();
+      if (name === 'profile') renderProfile();
+      if (name === 'rules') renderRules();
+    }
 
-      function renderSummary() {
-        const dur = STATE.data[STATE.category].durations[STATE.durIndex];
-        const dpText = STATE.dp === 'include' ? 'DP Rp175.000' : 'DP Rp150.000';
-        document.getElementById('summary-meta').textContent = `${STATE.category} • ${dur.label.toUpperCase()} • ${STATE.dp.toUpperCase()}`;
-        document.getElementById('summary-dp').textContent = dpText;
-        document.getElementById('unpaid-amount').textContent = dpText.replace('DP ', '');
+    function renderRate() {
+      const tabsEl = document.getElementById('rate-tabs');
+      const keys = Object.keys(CONFIG.rate);
+      tabsEl.innerHTML = keys.map(k => `
+        <button class="btn ${k === activeRateTab ? 'btn-yellow' : 'btn-white'}" onclick="activeRateTab='${k}'; renderRate();">
+          ${k} <span class="pill">${CONFIG.rate[k].badge}</span>
+        </button>
+      `).join('');
+
+      const data = CONFIG.rate[activeRateTab];
+      document.getElementById('rate-includes').innerHTML = `
+        <small style="font-weight:800; opacity:.7;">MENU TERMASUK (${activeRateTab.toUpperCase()})</small>
+        <div class="chip-row">${data.includes.map(x => `<span class="chip">${x}</span>`).join('')}</div>
+      `;
+
+      document.getElementById('rate-list').innerHTML = data.items.map(item => `
+        <button class="card rate-item" onclick="selectedRateLabel='${item.nama}'; openBooking('${activeRateTab} - ${item.nama} (${item.harga})');">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="icon-sq" style="background:var(--pink);">⏱</div>
+            <div><b>${item.nama}</b><br><small>${item.sub}</small></div>
+          </div>
+          <span class="rate-price">${item.harga}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderProfile() {
+      const p = CONFIG.profile;
+      document.getElementById('profile-grid').innerHTML = `
+        <div class="grid-2">
+          <div class="stat-card" style="background:var(--yellow);"><span class="pill">TB</span><div class="stat-val">${p.tb}</div><small>Tinggi Badan</small></div>
+          <div class="stat-card" style="background:var(--mint);"><span class="pill">BB</span><div class="stat-val">${p.bb}</div><small>Berat Badan</small></div>
+        </div>
+        <div class="stat-card" style="background:var(--pink); margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <div><span class="pill">BRA</span><div style="font-size:13px; margin-top:6px;">Ukuran Bra</div></div>
+          <span class="pill" style="font-size:20px; padding:8px 14px;">${p.bra}</span>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="stat-card" style="background:var(--lav);"><small style="font-weight:800;">KULIT</small><div style="font-size:18px; font-weight:900; margin-top:6px;">${p.kulit}</div></div>
+          <div class="stat-card" style="background:var(--blue);"><small style="font-weight:800;">UMUR</small><div style="font-size:18px; font-weight:900; margin-top:6px;">${p.umur}</div></div>
+        </div>
+      `;
+    }
+
+    function renderRules() {
+      const utama = CONFIG.rules.utama;
+      const larangan = CONFIG.rules.larangan;
+      document.getElementById('rules-main-count').textContent = utama.length;
+      document.getElementById('rules-ban-count').textContent = larangan.length;
+
+      document.getElementById('rules-main-list').innerHTML = utama.map(r => `
+        <button class="card rule-item" onclick="openDetail('${r.judul}', '${r.detail}')">
+          <div class="icon-sq" style="background:var(--mint);">✓</div>
+          <b>${r.judul}</b>
+        </button>
+      `).join('');
+
+      document.getElementById('rules-ban-list').innerHTML = larangan.map(r => `
+        <button class="card rule-item" onclick="openDetail('${r.judul}', '${r.detail}')">
+          <div class="icon-sq" style="background:#fecdd3;">⊘</div>
+          <b style="font-size:13px;">${r.judul}</b>
+        </button>
+      `).join('');
+    }
+
+    function openDetail(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = `<p style="line-height:1.5;">${desc}</p>`;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function openBooking(paket) {
+      document.getElementById('modal-title').textContent = 'Booking: ' + paket;
+      document.getElementById('modal-body').innerHTML = `
+        <form onsubmit="submitBooking(event, '${paket.replace(/'/g, '')}')">
+          <input class="field" required placeholder="Nama / Username kamu">
+          <input class="field" type="date" required>
+          <button class="btn btn-yellow" style="width:100%; margin-top:12px;" type="submit">Konfirmasi Booking</button>
+        </form>
+      `;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function submitBooking(e, paket) {
+      e.preventDefault();
+      if (window.Telegram?.WebApp?.initDataUnsafe?.user) {
+        Telegram.WebApp.sendData(JSON.stringify({ paket }));
       }
+      document.getElementById('modal-body').innerHTML = `<p>Booking <b>${paket}</b> tercatat.</p>`;
+    }
 
-      function renderRate() {
-        const catData = STATE.data[STATE.category];
-        document.getElementById('tab-ml').classList.toggle('active', STATE.category === 'ML');
-        document.getElementById('tab-cclc').classList.toggle('active', STATE.category === 'CC/LC');
-        document.getElementById('inc-title').textContent = `Termasuk di layanan ${STATE.category}`;
-        document.getElementById('inc-chips').innerHTML = catData.chips.map(c => `<span class="chip">${c}</span>`).join('');
-
-        const grid = document.getElementById('dur-grid');
-        grid.innerHTML = '';
-        catData.durations.forEach((d, i) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dur-card' + (i === STATE.durIndex ? ' active' : '');
-          btn.innerHTML = `<b>${d.label}</b><div class="dur-price">${d.price}</div><small>${d.sub}</small>`;
-          btn.addEventListener('click', () => {
-            STATE.durIndex = i;
-            renderRate();
-          });
-          grid.appendChild(btn);
-        });
-        renderSummary();
-      }
-
-      function startPayment(customText) {
-        goPage('pay');
-        const dur = STATE.data[STATE.category].durations[STATE.durIndex];
-        const dpText = STATE.dp === 'include' ? 'DP Rp175.000' : 'DP Rp150.000';
-        document.getElementById('pay-desc').textContent = customText || `${STATE.category} • ${dur.label} • ${STATE.dp.toUpperCase()} (${dpText})`;
-
-        const fill = document.getElementById('prog-fill');
-        const ready = document.getElementById('pay-ready-box');
-        ready.style.display = 'none';
-        fill.style.transition = 'none';
-        fill.style.width = '0%';
-        setTimeout(() => {
-          fill.style.transition = 'width 1.6s ease';
-          fill.style.width = '90%';
-        }, 40);
-        setTimeout(() => { ready.style.display = 'block'; }, 1650);
-      }
-
-      document.getElementById('btn-back').addEventListener('click', () => {
-        if (STATE.history.length > 1) {
-          STATE.history.pop();
-          goPage(STATE.history[STATE.history.length - 1], false);
-        }
-      });
-      document.getElementById('btn-home-hdr').addEventListener('click', () => goPage('home'));
-      document.getElementById('btn-cara-order').addEventListener('click', () => goPage('rate'));
-      document.getElementById('btn-book-hero').addEventListener('click', () => startPayment());
-      document.getElementById('btn-traktir').addEventListener('click', () => startPayment('Traktir QRIS seikhlasnya'));
-      document.getElementById('nav-traktir').addEventListener('click', () => startPayment('Traktir QRIS seikhlasnya'));
-      document.getElementById('btn-lanjut-bayar').addEventListener('click', () => startPayment());
-      document.getElementById('btn-close-unpaid').addEventListener('click', () => {
-        document.getElementById('unpaid-box').style.display = 'none';
-      });
-      document.getElementById('tab-ml').addEventListener('click', () => { STATE.category = 'ML'; STATE.durIndex = 0; renderRate(); });
-      document.getElementById('tab-cclc').addEventListener('click', () => { STATE.category = 'CC/LC'; STATE.durIndex = 0; renderRate(); });
-      document.getElementById('dp-include').addEventListener('click', () => {
-        STATE.dp = 'include';
-        document.getElementById('dp-include').classList.add('active');
-        document.getElementById('dp-exclude').classList.remove('active');
-        document.querySelector('#dp-include .check-dot').textContent = '✓';
-        document.querySelector('#dp-exclude .check-dot').textContent = '';
-        renderSummary();
-      });
-      document.getElementById('dp-exclude').addEventListener('click', () => {
-        STATE.dp = 'exclude';
-        document.getElementById('dp-exclude').classList.add('active');
-        document.getElementById('dp-include').classList.remove('active');
-        document.querySelector('#dp-exclude .check-dot').textContent = '✓';
-        document.querySelector('#dp-include .check-dot').textContent = '';
-        renderSummary();
-      });
-      document.getElementById('btn-bayar-dp').addEventListener('click', () => startPayment());
-      document.getElementById('btn-change-pkg').addEventListener('click', () => goPage('rate'));
-      document.getElementById('btn-show-qris').addEventListener('click', () => showToast('Tempel gambar/link QRIS asli kamu di sini.'));
-
-      document.querySelectorAll('[data-go]').forEach(el => {
-        el.addEventListener('click', () => goPage(el.dataset.go));
-      });
-      document.querySelectorAll('[data-toast]').forEach(el => {
-        el.addEventListener('click', () => showToast(el.dataset.toast));
-      });
-      document.querySelectorAll('.bottom-nav .nav-btn[data-p]').forEach(el => {
-        el.addEventListener('click', () => goPage(el.dataset.p));
-      });
-
-      renderSummary();
-    })();
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
   </script>
 </body>
 </html>
