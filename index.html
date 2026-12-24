@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f8e8ee; padding: 16px 16px 90px; color: #141414; }
+    .card {
+      background: #fff; border: 3px solid #141414; border-radius: 18px;
+      box-shadow: 0 4px 0 #141414; padding: 14px; margin-bottom: 14px;
+    }
+    .hero { background: #2563eb; color: #fff; }
+    .row { display: flex; gap: 10px; margin-top: 12px; }
+    .btn {
+      flex: 1; text-align: center; padding: 12px; border-radius: 14px;
+      border: 2.5px solid #141414; font-weight: 700; text-decoration: none;
+    }
+    .btn-light { background: #fff; color: #141414; }
+    .btn-dark { background: #141414; color: #fff; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .menu-item { border: 3px solid #141414; border-radius: 16px; padding: 12px; box-shadow: 0 3px 0 #141414; }
+    .nav {
+      position: fixed; bottom: 10px; left: 12px; right: 12px;
+      display: flex; justify-content: space-around; background: #fff;
+      border: 3px solid #141414; border-radius: 22px; padding: 8px 6px;
+    }
+    .nav button { border: 0; background: transparent; font-weight: 700; padding: 8px 10px; border-radius: 14px; }
+    .nav button.active { background: #facc15; border: 2px solid #141414; }
+  </style>
+</head>
+<body>
+  <div id="page-beranda">
+    <div class="card" style="background:#facc15;"><b>Info:</b> Tulis pengumuman singkat di sini.</div>
+    <div class="card hero">
+      <span style="background:#fff;color:#111;padding:4px 10px;border-radius:999px;font-weight:700;">● Tersedia</span>
+      <p style="margin:12px 0 0;">Tanggal • Lokasi</p>
+      <div class="row">
+        <a class="btn btn-light" href="#order">Cara Order →</a>
+        <a class="btn btn-dark" href="#book">Book Sekarang</a>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="menu-item" style="background:#fde047;"><b>Menu 1</b><br><small>Deskripsi singkat</small></div>
+      <div class="menu-item" style="background:#86efac;"><b>Menu 2</b><br><small>Deskripsi singkat</small></div>
+    </div>
+  </div>
+
+  <div id="page-book" style="display:none;" class="card">Halaman Book</div>
+
+  <nav class="nav">
+    <button class="active" onclick="openTab('beranda', this)">Beranda</button>
+    <button onclick="openTab('book', this)">Book</button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.expand();
+    function openTab(name, el) {
+      document.getElementById('page-beranda').style.display = name === 'beranda' ? 'block' : 'none';
+      document.getElementById('page-book').style.display = name === 'book' ? 'block' : 'none';
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
