@@ -128,10 +128,10 @@
   <!-- BERANDA -->
   <section id="page-home" class="page active">
     <div class="card" style="background:var(--yellow); font-weight:800;">
-      Info: klik Rate, Rules, atau TB/BB/Bra untuk buka halaman penuh.
+      Info: klik Rate, Rules.
     </div>
     <div class="card" style="background:#2563eb; color:#fff;">
-      <span class="pill" style="color:var(--ink);">● Tersedia</span>
+      <span class="pill" style="color:var(--ink);">● READY YA SAYANG</span>
       <p style="margin:10px 0 12px; font-weight:700;"> • JAKARTA</p>
       <div class="grid-2">
         <button class="btn btn-white" onclick="goPage('rate')">Lihat Rate →</button>
@@ -205,11 +205,11 @@
   <script>
     // === BAGIAN YANG PALING SERING KAMU EDIT ===
     const CONFIG = {
-      title: 'iniurbae',
+      title: 'SEPIBUKANSAPI OFFICIAL',
       rate: {
         'Paket A': {
           badge: '4 opsi',
-          includes: ['Konsultasi', 'Jadwal Fleksibel', 'Konfirmasi Cepat', 'Privasi'],
+          includes: ['KISS', 'NENEN', 'KOCOKIN', 'SPONG', 'COLMEK/JILMEK],
           items: [
             { nama: '1 × 1 jam', sub: 'Durasi 1 jam', harga: 'Rp600.000' },
             { nama: '2 × 2 jam', sub: 'Durasi 2 jam', harga: 'Rp1.000.000' },
@@ -218,7 +218,7 @@
         },
         'Paket B': {
           badge: '2 opsi',
-          includes: ['Prioritas Slot', 'Custom Request'],
+          includes: ['KISS', 'NENEN', 'KOCOKIN', 'SPONG', 'COLMEK/JILMEK],
           items: [
             { nama: 'Half Day', sub: 'Durasi 6 jam', harga: 'Rp2.000.000' },
             { nama: 'Full Day', sub: 'Durasi 12 jam', harga: 'Rp3.500.000' }
@@ -226,21 +226,22 @@
         }
       },
       profile: {
-        tb: '155 cm',
-        bb: '55 kg',
-        bra: '36B',
-        kulit: 'Sawo matang',
-        umur: '27 tahun'
+        tb: '168 cm',
+        bb: '63 kg',
+        bra: '40',
+        kulit: 'PUTIH BERSIH',
+        umur: '26 tahun'
       },
       rules: {
         utama: [
-          { judul: 'DP no nego.', detail: 'Nominal DP sudah tetap sesuai kesepakatan.' },
-          { judul: 'Pelunasan tepat waktu.', detail: 'Sisa pembayaran diselesaikan sesuai jadwal.' },
-          { judul: 'Cek Include / Exclude.', detail: 'Pastikan detail layanan sudah dibaca.' }
+          { judul: 'Harga no nego.', detail: 'KALO BELUM ADA BISA DP DULU YA.' },
+          { judul: 'Wajib DP.', detail: 'SISANYA CASH DITEMPAT, BIAR GA PHP YA.' },
+          { judul: 'Include.', detail: 'MAIN DI APARTEMEN AKU YA BIAR AKU AMAN.' 
+          { judul: 'Bebaa kondom.', detail: 'CROT SEPUAS KAMU.' }
         ],
         larangan: [
-          { judul: 'No spam / kasar', detail: 'Gunakan bahasa sopan saat komunikasi.' },
-          { judul: 'No buru-buru', detail: 'Ikuti alur konfirmasi yang berlaku.' },
+          { judul: 'No kasar', detail: 'kecuali aku yang mau.' },
+          { judul: 'No buru-buru', detail: '.' },
           { judul: 'No rekam diam-diam', detail: 'Privasi kedua pihak wajib dijaga.' }
         ]
       }
@@ -337,7 +338,7 @@
       document.getElementById('modal-title').textContent = 'Booking: ' + paket;
       document.getElementById('modal-body').innerHTML = `
         <form onsubmit="submitBooking(event, '${paket.replace(/'/g, '')}')">
-          <input class="field" required placeholder="Nama / Username kamu">
+          <input class="field" required placeholder="Username/id tele">
           <input class="field" type="date" required>
           <button class="btn btn-yellow" style="width:100%; margin-top:12px;" type="submit">Konfirmasi Booking</button>
         </form>
