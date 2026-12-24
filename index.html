@@ -6,63 +6,258 @@
   <title>Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { margin: 0; background: #f8e8ee; padding: 16px 16px 90px; color: #141414; }
+    :root {
+      --bg: #f6e7ee;
+      --ink: #151515;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(21,21,21,.12) 1.4px, transparent 1.4px);
+      background-size: 18px 18px;
+      padding: 14px 14px 96px;
+      color: var(--ink);
+    }
     .card {
-      background: #fff; border: 3px solid #141414; border-radius: 18px;
-      box-shadow: 0 4px 0 #141414; padding: 14px; margin-bottom: 14px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 4px 0 var(--ink);
+      background: var(--card);
+      margin-bottom: 14px;
+      overflow: hidden;
     }
-    .hero { background: #2563eb; color: #fff; }
-    .row { display: flex; gap: 10px; margin-top: 12px; }
+    .marquee-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #facc15;
+      padding: 10px 12px;
+    }
+    .badge-icon {
+      width: 32px; height: 32px; border-radius: 999px;
+      background: #fb7185; border: 2px solid var(--ink);
+      display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+    }
+    .marquee { overflow: hidden; white-space: nowrap; flex: 1; font-weight: 700; font-size: 14px; }
+    .marquee span { display: inline-block; padding-left: 100%; animation: jalan 14s linear infinite; }
+    @keyframes jalan { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+    .hero { background: #2563eb; color: #fff; padding: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; color: var(--ink); border: 2.5px solid var(--ink);
+      border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 13px;
+    }
+    .hero-meta {
+      margin-top: 12px; display: inline-block; background: #fff; color: var(--ink);
+      border: 2.5px solid var(--ink); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 13px;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn {
-      flex: 1; text-align: center; padding: 12px; border-radius: 14px;
-      border: 2.5px solid #141414; font-weight: 700; text-decoration: none;
+      border: 2.5px solid var(--ink); border-radius: 14px; padding: 12px;
+      font-weight: 800; font-size: 14px; cursor: pointer; text-align: center;
     }
-    .btn-light { background: #fff; color: #141414; }
-    .btn-dark { background: #141414; color: #fff; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .menu-item { border: 3px solid #141414; border-radius: 16px; padding: 12px; box-shadow: 0 3px 0 #141414; }
-    .nav {
-      position: fixed; bottom: 10px; left: 12px; right: 12px;
-      display: flex; justify-content: space-around; background: #fff;
-      border: 3px solid #141414; border-radius: 22px; padding: 8px 6px;
+    .btn-light { background: #fff; color: var(--ink); }
+    .btn-dark { background: #151515; color: #fff; }
+
+    .traktir {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #1b1826; color: #fff; padding: 14px; cursor: pointer;
     }
-    .nav button { border: 0; background: transparent; font-weight: 700; padding: 8px 10px; border-radius: 14px; }
-    .nav button.active { background: #facc15; border: 2px solid #141414; }
+    .traktir small { color: #f9a8d4; display: block; margin-top: 3px; }
+    .arrow-circle {
+      width: 36px; height: 36px; border-radius: 999px; background: #fb7185;
+      border: 2px solid #fff; display: grid; place-items: center; font-weight: 900;
+    }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 2px 10px; }
+    .section-head h2 { margin: 0; font-size: 18px; }
+    .count-pill {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 999px;
+      padding: 4px 12px; font-weight: 800; font-size: 13px;
+    }
+
+    .grid-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .menu-card {
+      border: 3px solid var(--ink); border-radius: 18px; padding: 12px;
+      box-shadow: 0 4px 0 var(--ink); display: flex; align-items: center; gap: 10px;
+      text-align: left; cursor: pointer;
+    }
+    .menu-icon {
+      width: 38px; height: 38px; border-radius: 12px; background: #fff;
+      border: 2.5px solid var(--ink); display: grid; place-items: center; font-weight: 900; flex-shrink: 0;
+    }
+    .menu-card b { display: block; font-size: 15px; }
+    .menu-card small { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55);
+      display: none; align-items: flex-end; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-height: 82vh; overflow: auto;
+      background: #fff; border-top: 3px solid var(--ink); border-radius: 24px 24px 0 0;
+      padding: 18px 16px 28px;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .close-btn {
+      border: 2.5px solid var(--ink); background: #facc15; border-radius: 12px;
+      padding: 6px 12px; font-weight: 800; cursor: pointer;
+    }
+    .field { width: 100%; padding: 11px 12px; border: 2.5px solid var(--ink); border-radius: 12px; margin-top: 8px; }
+
+    .bottom-nav {
+      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30;
+      background: #fff; border: 3px solid var(--ink); border-radius: 24px;
+      box-shadow: 0 4px 0 var(--ink); padding: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      border: 2px solid transparent; background: transparent; border-radius: 18px;
+      padding: 6px 2px; font-size: 11px; font-weight: 800; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active { background: #facc15; border-color: var(--ink); }
   </style>
 </head>
 <body>
-  <div id="page-beranda">
-    <div class="card" style="background:#facc15;"><b>Info:</b> Tulis pengumuman singkat di sini.</div>
+  <div id="tab-beranda">
+    <div class="card marquee-box">
+      <div class="badge-icon">!</div>
+      <div class="marquee"><span>Info terbaru: slot terbatas, cek Rate & Rules dulu sebelum booking ya!</span></div>
+    </div>
+
     <div class="card hero">
-      <span style="background:#fff;color:#111;padding:4px 10px;border-radius:999px;font-weight:700;">● Tersedia</span>
-      <p style="margin:12px 0 0;">Tanggal • Lokasi</p>
-      <div class="row">
-        <a class="btn btn-light" href="#order">Cara Order →</a>
-        <a class="btn btn-dark" href="#book">Book Sekarang</a>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="pill">● Tersedia</span>
+        <span class="pill" style="background:#fde047;">Holiday</span>
+      </div>
+      <div class="hero-meta">Kamis 24 Desember • Jogja</div>
+      <div class="btn-row">
+        <button class="btn btn-light" onclick="openInfo('Cara Order')">Cara Order →</button>
+        <button class="btn btn-dark" onclick="openBooking()">Book Sekarang</button>
       </div>
     </div>
-    <div class="grid">
-      <div class="menu-item" style="background:#fde047;"><b>Menu 1</b><br><small>Deskripsi singkat</small></div>
-      <div class="menu-item" style="background:#86efac;"><b>Menu 2</b><br><small>Deskripsi singkat</small></div>
+
+    <div class="card traktir" onclick="openInfo('Traktir')">
+      <div>
+        <b>🎁 Mau Traktir? Klik di sini</b>
+        <small>Dukungan seikhlasnya via QRIS / link</small>
+      </div>
+      <div class="arrow-circle">›</div>
+    </div>
+
+    <div class="section-head">
+      <h2>Menu Utama</h2>
+      <span class="count-pill">6 Menu</span>
+    </div>
+
+    <div class="grid-menu">
+      <button class="menu-card" style="background:#fde047;" onclick="openInfo('Rate')">
+        <div class="menu-icon">★</div>
+        <div><b>Rate</b><small>Daftar harga paket</small></div>
+      </button>
+      <button class="menu-card" style="background:#86efac;" onclick="openInfo('Foto')">
+        <div class="menu-icon">▣</div>
+        <div><b>Foto</b><small>Galeri preview</small></div>
+      </button>
+      <button class="menu-card" style="background:#fdba74;" onclick="openInfo('Rules')">
+        <div class="menu-icon">≡</div>
+        <div><b>Rules</b><small>Aturan main</small></div>
+      </button>
+      <button class="menu-card" style="background:#bef264;" onclick="openInfo('FAQ')">
+        <div class="menu-icon">?</div>
+        <div><b>FAQ</b><small>Tanya jawab umum</small></div>
+      </button>
+      <button class="menu-card" style="background:#d8b4fe;" onclick="openInfo('Tb/Bb/Bra')">
+        <div class="menu-icon">T</div>
+        <div><b>Tb/Bb/Bra</b><small>Profil ukuran</small></div>
+      </button>
+      <button class="menu-card" style="background:#fed7aa;" onclick="openInfo('Include/Exclude')">
+        <div class="menu-icon">⊘</div>
+        <div><b>Include/Exclude</b><small>Yang termasuk & tidak</small></div>
+      </button>
     </div>
   </div>
 
-  <div id="page-book" style="display:none;" class="card">Halaman Book</div>
+  <div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <h3 id="modal-title" style="margin:0;">Judul</h3>
+        <button class="close-btn" onclick="hideModal()">Tutup</button>
+      </div>
+      <div id="modal-body" style="margin-top:12px; line-height:1.5;"></div>
+    </div>
+  </div>
 
-  <nav class="nav">
-    <button class="active" onclick="openTab('beranda', this)">Beranda</button>
-    <button onclick="openTab('book', this)">Book</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="beranda" onclick="handleNav('beranda', this)"><span>⌂</span>Beranda</button>
+    <button class="nav-btn" data-tab="book" onclick="handleNav('book', this)"><span>▤</span>Book</button>
+    <button class="nav-btn" data-tab="traktir" onclick="handleNav('traktir', this)"><span>🎁</span>Traktir</button>
+    <button class="nav-btn" data-tab="foto" onclick="handleNav('foto', this)"><span>▣</span>Foto</button>
+    <button class="nav-btn" data-tab="order" onclick="handleNav('order', this)"><span>☰</span>Cara Order</button>
   </nav>
 
   <script>
     const tg = window.Telegram?.WebApp;
     tg?.expand();
-    function openTab(name, el) {
-      document.getElementById('page-beranda').style.display = name === 'beranda' ? 'block' : 'none';
-      document.getElementById('page-book').style.display = name === 'book' ? 'block' : 'none';
-      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+
+    const DATA = {
+      'Cara Order': '<ol><li>Cek menu <b>Rate</b> dan <b>Rules</b>.</li><li>Klik <b>Book Sekarang</b> lalu isi jadwal.</li><li>Konfirmasi ke admin/bot.</li></ol>',
+      'Traktir': '<p>Tempel link QRIS/Saweria/Traktir kamu di bagian <code>DATA.Traktir</code>.</p><a class="btn btn-dark" style="display:block;" href="https://example.com" target="_blank">Buka Link Traktir</a>',
+      'Rate': '<p><b>Paket A:</b> Rp ...<br><b>Paket B:</b> Rp ...</p>',
+      'Foto': '<p>Upload foto ke repo GitHub (mis. <code>foto1.jpg</code>) lalu tampilkan dengan tag <code>&lt;img src="foto1.jpg"&gt;</code>.</p>',
+      'Rules': '<ul><li>Datang tepat waktu.</li><li>Hormati batas privasi & aturan yang disepakati.</li></ul>',
+      'FAQ': '<p><b>Apakah bisa reschedule?</b> Ya, maksimal H-1.</p>',
+      'Tb/Bb/Bra': '<p>TB: ... cm • BB: ... kg • Ukuran: ...</p>',
+      'Include/Exclude': '<p><b>Include:</b> ...<br><b>Exclude:</b> ...</p>'
+    };
+
+    function showModal(title, html) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('modal').classList.add('open');
+    }
+    function hideModal() { document.getElementById('modal').classList.remove('open'); }
+    function closeModal(e) { if (e.target.id === 'modal') hideModal(); }
+    function openInfo(key) { showModal(key, DATA[key] || '<p>Belum diisi.</p>'); }
+
+    function openBooking() {
+      showModal('Form Booking', `
+        <form onsubmit="kirimBooking(event)">
+          <input class="field" required placeholder="Nama / Username Telegram" id="nama">
+          <input class="field" required type="date" id="tgl">
+          <input class="field" required placeholder="Paket / Catatan" id="catatan">
+          <button class="btn btn-dark" style="width:100%; margin-top:12px;" type="submit">Kirim Booking</button>
+        </form>
+      `);
+    }
+
+    function kirimBooking(e) {
+      e.preventDefault();
+      const payload = {
+        nama: document.getElementById('nama').value,
+        tanggal: document.getElementById('tgl').value,
+        catatan: document.getElementById('catatan').value
+      };
+      if (tg?.initDataUnsafe?.user) {
+        tg.sendData(JSON.stringify(payload));
+      }
+      showModal('Terkirim', `<p>Data booking tersimpan: <b>${payload.nama}</b> (${payload.tanggal}).</p>`);
+    }
+
+    function handleNav(tab, el) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
+      if (tab === 'beranda') return hideModal();
+      if (tab === 'book') return openBooking();
+      if (tab === 'traktir') return openInfo('Traktir');
+      if (tab === 'foto') return openInfo('Foto');
+      if (tab === 'order') return openInfo('Cara Order');
     }
   </script>
 </body>
