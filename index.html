@@ -432,4 +432,48 @@
         }
       });
       document.getElementById('btn-home-hdr').addEventListener('click', () => goPage('home'));
-      document.getElement
+      document.getElementById('btn-cara-order').addEventListener('click', () => goPage('rate'));
+      document.getElementById('btn-book-hero').addEventListener('click', () => startPayment());
+      document.getElementById('btn-traktir').addEventListener('click', () => startPayment('Traktir QRIS seikhlasnya'));
+      document.getElementById('nav-traktir').addEventListener('click', () => startPayment('Traktir QRIS seikhlasnya'));
+      document.getElementById('btn-lanjut-bayar').addEventListener('click', () => startPayment());
+      document.getElementById('btn-close-unpaid').addEventListener('click', () => {
+        document.getElementById('unpaid-box').style.display = 'none';
+      });
+      document.getElementById('tab-ml').addEventListener('click', () => { STATE.category = 'ML'; STATE.durIndex = 0; renderRate(); });
+      document.getElementById('tab-cclc').addEventListener('click', () => { STATE.category = 'CC/LC'; STATE.durIndex = 0; renderRate(); });
+      document.getElementById('dp-include').addEventListener('click', () => {
+        STATE.dp = 'include';
+        document.getElementById('dp-include').classList.add('active');
+        document.getElementById('dp-exclude').classList.remove('active');
+        document.querySelector('#dp-include .check-dot').textContent = '✓';
+        document.querySelector('#dp-exclude .check-dot').textContent = '';
+        renderSummary();
+      });
+      document.getElementById('dp-exclude').addEventListener('click', () => {
+        STATE.dp = 'exclude';
+        document.getElementById('dp-exclude').classList.add('active');
+        document.getElementById('dp-include').classList.remove('active');
+        document.querySelector('#dp-exclude .check-dot').textContent = '✓';
+        document.querySelector('#dp-include .check-dot').textContent = '';
+        renderSummary();
+      });
+      document.getElementById('btn-bayar-dp').addEventListener('click', () => startPayment());
+      document.getElementById('btn-change-pkg').addEventListener('click', () => goPage('rate'));
+      document.getElementById('btn-show-qris').addEventListener('click', () => showToast('Tempel gambar/link QRIS asli kamu di sini.'));
+
+      document.querySelectorAll('[data-go]').forEach(el => {
+        el.addEventListener('click', () => goPage(el.dataset.go));
+      });
+      document.querySelectorAll('[data-toast]').forEach(el => {
+        el.addEventListener('click', () => showToast(el.dataset.toast));
+      });
+      document.querySelectorAll('.bottom-nav .nav-btn[data-p]').forEach(el => {
+        el.addEventListener('click', () => goPage(el.dataset.p));
+      });
+
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>
