@@ -516,4 +516,57 @@
           </div>
           <div class="grid-2">
             <div class="stat-box" style="background:var(--lav);"><small style="font-weight:900;">KULIT</small><div style="font-size:18px; font-weight:900; margin-top:6px;">${pr.kulit}</div></div>
-            <div class="stat-box" style="background:var(--sky);"><small style="font-weight:900
+            <div class="stat-box" style="background:var(--sky);"><small style="font-weight:900;">UMUR</small><div style="font-size:18px; font-weight:900; margin-top:6px;">${pr.umur}</div></div>
+          </div>
+        `;
+
+        document.getElementById('rules-main-count').textContent = DATA.mainRules.length;
+        document.getElementById('rules-ban-count').textContent = DATA.banRules.length;
+        document.getElementById('rules-main-list').innerHTML = DATA.mainRules.map(r => `
+          <button type="button" class="rule-card" data-rule="${r}"><div class="rule-icon-ok">✓</div><b>${r}</b></button>
+        `).join('');
+        document.getElementById('rules-ban-list').innerHTML = DATA.banRules.map(r => `
+          <button type="button" class="rule-card" data-rule="${r}"><div class="rule-icon-ban">⊘</div><b>${r}</b></button>
+        `).join('');
+        document.querySelectorAll('.rule-card').forEach(btn => {
+          btn.addEventListener('click', () => showToast(btn.dataset.rule));
+        });
+      }
+
+      function navigate(target, push = true) {
+        if (!document.getElementById('page-' + target)) return;
+        scrollMap[currentPage] = window.scrollY || 0;
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + target).classList.add('active');
+        currentPage = target;
+        if (push && stack[stack.length - 1] !== target) stack.push(target);
+        document.getElementById('hdr-sub').textContent = target === 'home' ? 'mini app' : target.toUpperCase();
+        document.getElementById('btn-back').textContent = target === 'home' ? '✕' : '‹';
+        requestAnimationFrame(() => window.scrollTo({ top: scrollMap[target] || 0, behavior: 'instant' }));
+      }
+
+      function handleBack() {
+        if (stack.length > 1) {
+          stack.pop();
+          navigate(stack[stack.length - 1], false);
+        } else {
+          try { window.Telegram?.WebApp?.close?.(); } catch (_) { showToast('Sudah di Menu Utama.'); }
+        }
+      }
+
+      document.getElementById('btn-back').addEventListener('click', handleBack);
+      document.getElementById('btn-qris-top').addEventListener('click', () => openQris(selectedPkg));
+      document.getElementById('btn-home-float').addEventListener('click', () => navigate('home'));
+      document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.go)));
+      document.getElementById('btn-book-profile').addEventListener('click', () => openQris(selectedPkg));
+      document.getElementById('btn-copy-qris').addEventListener('click', () => {
+        const text = `QRIS SEPIBUKANSAPI OFFICIAL - ${selectedPkg.name} (${selectedPkg.price})`;
+        navigator.clipboard?.writeText?.(text).catch(() => {});
+        showToast('Info pembayaran disalin.');
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
